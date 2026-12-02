@@ -44,10 +44,10 @@
   research: "Self-Supervised Learning and Diffusion-Based Thermal Downscaling"
   image: "/assets/images/participants/ananda-krishnan.jpg"
 
-- name: "Haoran Zhang"
-  bio: "MPhil/PhD researcher at University College London"
-  research: "Geographic Domain Shifts and Spatial Representation Learning"
-  image: "/assets/images/participants/haoran-zhang.jpg"
+- name: "Jonathan Hecht"
+  bio: "Doctoral student in Machine Learning in Agriculture at the Institute of Geodesy and Geoinformation, University of Bonn"
+  research: "Self-Supervised Learning and Geospatial Foundation Models for Land Use/Land Cover Classification"
+  image: "/assets/images/participants/jonathan-hecht.jpg"
 
 - name: "Moritz Lucas"
   bio: "PhD researcher at the Joint Lab for Artificial Intelligence and Data Science, University of Osnabrück"
@@ -58,3 +58,28 @@
   bio: "PhD researcher in the EarthMapps research group at KU Leuven"
   research: "Graph Neural Network Emulators for Ice-Sheet Dynamics and Sea-Level Projections"
   image: "/assets/images/participants/titus-top.jpg"
+
+# Speakers and mentors (from the "Meet the Team" slide)
+- name: "Alistair Francis"
+  role: "Mentor"
+  bio: "Asterisk Labs, Bonn"
+  research: "Organization co-lead, speaker and mentor"
+  image: "/assets/images/participants/alistair-francis.jpg"
+
+- name: "Konstantin Klemmer"
+  role: "Mentor"
+  bio: "Assistant Professor at University College London"
+  research: "Speaker and mentor"
+  image: "/assets/images/participants/konstantin-klemmer.jpg"
+
+- name: "Kyle Gao"
+  role: "Mentor"
+  bio: "Assistant Professor at Aalto University"
+  research: "Speaker and mentor"
+  image: "/assets/images/participants/kyle-gao.jpg"
+
+- name: "Arjun Rao"
+  role: "Mentor"
+  bio: "PhD Candidate at the University of British Columbia"
+  research: "Speaker and mentor"
+  image: "/assets/images/participants/arjun-rao.jpg"

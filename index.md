@@ -137,6 +137,7 @@ title:
               {% else %}
               <div class="organizer-img participant-placeholder" aria-hidden="true">{{ participant.initials }}</div>
               {% endif %}
+              {% if participant.role %}<span class="participant-role">{{ participant.role | escape }}</span>{% endif %}
               <h3 class="organizer-name participant-name" id="participant-{{ forloop.index }}">{{ participant.name | escape }}</h3>
               <p class="organizer-affil participant-bio">{{ participant.bio | escape }}</p>
               <p class="participant-research">{{ participant.research | escape }}</p>
