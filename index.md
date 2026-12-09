@@ -121,32 +121,83 @@ title:
   </div>
 </section>
 
-<section class="content-section section--alt" id="participants" aria-labelledby="participants-title">
+<section class="content-section section--alt" id="outcomes" aria-labelledby="outcomes-title">
   <div class="container">
-    <p class="eyebrow">Meet the participants</p>
+    <p class="eyebrow">Outcomes · 7–8 December 2026</p>
+    <h2 id="outcomes-title">24 hours in Bonn</h2>
+    <p class="section-intro">Six teams spent 24 hours at the University of Bonn learning continuous representations of our planet – from the first talk to the last submission in the early morning.</p>
+
+    <figure class="outcomes-group">
+      <img src="{{ '/assets/images/hackathon/group.webp' | relative_url }}" alt="Group photo of all hackathon participants and mentors in front of the yellow baroque facade of the Poppelsdorfer Schloss in Bonn" loading="lazy" width="2000" height="1456">
+      <figcaption>Participants and mentors in front of the Poppelsdorfer Schloss.</figcaption>
+    </figure>
+
+    <ul class="outcomes-photos" aria-label="Photos from the hackathon">
+      <li><img src="{{ '/assets/images/hackathon/talk.webp' | relative_url }}" alt="A mentor presents a slide on implicit vs explicit representations to seated participants" loading="lazy" width="1200" height="900"></li>
+      <li><img src="{{ '/assets/images/hackathon/room-day.webp' | relative_url }}" alt="Participants work on laptops at tables arranged in a U in a vaulted seminar room" loading="lazy" width="1200" height="900"></li>
+      <li><img src="{{ '/assets/images/hackathon/lounge.webp' | relative_url }}" alt="A team discusses in a lounge, seen through glass-panelled doors" loading="lazy" width="1200" height="900"></li>
+      <li><img src="{{ '/assets/images/hackathon/night-1.webp' | relative_url }}" alt="Teams keep coding late in the evening under a large chandelier" loading="lazy" width="1200" height="900"></li>
+      <li><img src="{{ '/assets/images/hackathon/night-2.webp' | relative_url }}" alt="Participants at laptops around white tables during the night" loading="lazy" width="1200" height="900"></li>
+    </ul>
+    <p class="outcomes-caption">Mentor talks, team work in the seminar room and the lounge, and the long night of submissions.</p>
+
+    <div class="outcomes-leaderboard">
+      <p class="eyebrow">Leaderboard</p>
+      <h3>A night of submissions</h3>
+      <ul class="outcomes-awards">
+        <li><strong>Most Efficient Overfitter</strong>Lowest score S = P + E² on the 5 km grid, where P counts the stored values and E the mistakes.</li>
+        <li><strong>Overparameterized Interpolator</strong>Fit every 5 km label; the highest accuracy on unseen 1 km points wins, with no size penalty.</li>
+      </ul>
+      <div id="leaderboard-race" data-src="{{ '/assets/data/leaderboard.json' | relative_url }}">Loading the leaderboard…</div>
+      <p class="outcomes-caption">Press play or drag the slider to replay the night: every submission appears at the time it was made (Bonn time), large dots mark each team's best so far, and the leader is outlined. Data: public leaderboard of the <a href="https://huggingface.co/spaces/taylor-geospatial/neural-earth-fields-competition" target="_blank" rel="noopener noreferrer">competition on Hugging Face ↗</a>.</p>
+    </div>
+  </div>
+</section>
+<script src="{{ '/assets/js/vendor/vue-3.5.13.global.prod.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/leaderboard-race.js' | relative_url }}" defer></script>
+
+<section class="content-section" id="participants" aria-labelledby="participants-title">
+  <div class="container">
+    <p class="eyebrow">Meet participants and mentors</p>
     <h2 id="participants-title">Participants</h2>
     <div class="participants-layout">
       <div class="participant-carousel">
         <div class="carousel-stage">
-          <button type="button" class="carousel-button" data-direction="-1" aria-label="Previous participant">‹</button>
-          <div class="carousel-track participant-track" tabindex="0" aria-label="Participant profiles">
-            {% for participant in site.data.participants %}
-            <article class="organizer-card participant-card" data-participant="{{ participant.name | slugify: 'latin' }}" aria-labelledby="participant-{{ forloop.index }}">
-              {% if participant.image %}
-              <img src="{{ participant.image | relative_url }}" alt="{{ participant.name | escape }}" class="organizer-img participant-img" loading="lazy" width="144" height="144">
-              {% else %}
-              <div class="organizer-img participant-placeholder" aria-hidden="true">{{ participant.initials }}</div>
-              {% endif %}
-              {% if participant.role %}<span class="participant-role">{{ participant.role | escape }}</span>{% endif %}
-              <h3 class="organizer-name participant-name" id="participant-{{ forloop.index }}">{{ participant.name | escape }}</h3>
-              <p class="organizer-affil participant-bio">{{ participant.bio | escape }}</p>
-              <p class="participant-research">{{ participant.research | escape }}</p>
+          <button type="button" class="carousel-button" data-direction="-1" aria-label="Previous team">‹</button>
+          <div class="carousel-track participant-track" tabindex="0" aria-label="Teams and mentors">
+            {% for team in site.data.teams %}
+            {% capture team_keys %}{% for member in team.members %}{{ member | slugify: 'latin' }} {% endfor %}{% endcapture %}
+            <article class="organizer-card participant-card team-card" data-participants="{{ team_keys | strip }}" aria-labelledby="team-{{ forloop.index }}">
+              <header class="team-card__head">
+                <h3 class="team-card__name" id="team-{{ forloop.index }}">{{ team.name | escape }}</h3>
+                <span class="team-card__links">
+                {% if team.slides %}<a class="team-card__repo" href="{{ team.slides | relative_url }}" target="_blank" rel="noopener" aria-label="Final presentation of {{ team.name | escape }} (PDF, opens in a new tab)"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M2 2h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H9v1.5l2 1.5H5l2-1.5V12H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm1 2v6h10V4H3zm2 4.5L7 6l1.5 1.5L11 5v3.5H5z"/></svg>Slides</a>{% endif %}
+                {% if team.repo %}<a class="team-card__repo" href="{{ team.repo }}" target="_blank" rel="noopener noreferrer" aria-label="Code repository of {{ team.name | escape }} on GitHub (opens in a new tab)"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>{% endif %}
+                </span>
+              </header>
+              <ul class="team-card__members{% if team.members.size > 2 %} team-card__members--compact{% endif %}">
+                {% for member in team.members %}
+                {% assign participant = site.data.participants | where: "name", member | first %}
+                <li class="team-member">
+                  {% if participant.image %}
+                  <img src="{{ participant.image | relative_url }}" alt="{{ participant.name | escape }}" class="team-member__img" loading="lazy" width="88" height="88">
+                  {% else %}
+                  <div class="team-member__img participant-placeholder" aria-hidden="true">{{ participant.initials }}</div>
+                  {% endif %}
+                  <div class="team-member__text">
+                    <p class="team-member__name">{{ participant.name | escape }}</p>
+                    <p class="team-member__bio">{{ participant.bio | escape }}</p>
+                    <p class="team-member__research">{{ participant.research | escape }}</p>
+                  </div>
+                </li>
+                {% endfor %}
+              </ul>
             </article>
             {% endfor %}
           </div>
-          <button type="button" class="carousel-button" data-direction="1" aria-label="Next participant">›</button>
+          <button type="button" class="carousel-button" data-direction="1" aria-label="Next team">›</button>
         </div>
-        <p class="carousel-status" aria-live="polite"><span class="carousel-current">1</span> / {{ site.data.participants | size }}</p>
+        <p class="carousel-status" aria-live="polite"><span class="carousel-current">1</span> / {{ site.data.teams | size }}</p>
       </div>
       <figure class="participants-map-wrap">
         {% include participants-map.svg %}
@@ -156,7 +207,8 @@ title:
 </section>
 
 
-<section class="content-section" id="event" aria-labelledby="event-title">
+{% comment %} Event section hidden after the hackathon (December 2026) – remove this comment tag pair to show it again.
+<section class="content-section section--alt" id="event" aria-labelledby="event-title">
   <div class="container">
     <div class="carousel-header">
       <div>
@@ -245,6 +297,7 @@ title:
     </div>
   </div>
 </section>
+{% endcomment %}
 
 <section class="content-section section--alt" id="apply" aria-labelledby="apply-title">
   <div class="container">
@@ -521,11 +574,11 @@ title:
     var map = section.querySelector('.participants-map');
 
     var goTo = initCarousel(section, function (index) {
-      var key = cards[index].dataset.participant;
+      var keys = cards[index].dataset.participants.split(' ');
       current.textContent = index + 1;
       map.classList.add('has-active');
       map.querySelectorAll('[data-participant]').forEach(function (el) {
-        var match = el.dataset.participant === key;
+        var match = keys.indexOf(el.dataset.participant) !== -1;
         el.classList.toggle('is-active', match);
         // Draw the active line above the others
         if (match && el.classList.contains('map-link')) el.parentNode.appendChild(el);
@@ -535,7 +588,7 @@ title:
     map.querySelectorAll('.map-site').forEach(function (site) {
       site.addEventListener('click', function () {
         cards.forEach(function (card, i) {
-          if (card.dataset.participant === site.dataset.participant) goTo(i);
+          if (card.dataset.participants.split(' ').indexOf(site.dataset.participant) !== -1) goTo(i);
         });
       });
     });
@@ -543,6 +596,7 @@ title:
 
   ['about', 'event'].forEach(function (id) {
     var section = document.getElementById(id);
+    if (!section) return; // e.g. the hidden event section
     var tabs = section.querySelectorAll('.slide-tab');
 
     var goTo = initCarousel(section, function (index) {

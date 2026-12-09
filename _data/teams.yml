@@ -1,0 +1,34 @@
+# Hackathon teams (7–8 December 2026). Members refer to names in participants.yml.
+# Source: team repositories' collaborators (see neuralearthfields-postmortem/teams/people.json).
+- name: "Team 1"
+  repo: "https://github.com/neuralearthfields/neuralearthfields-team1"
+  slides: "/assets/presentations/team1.pdf"
+  members: ["Moritz Lucas", "Daniel Rodrigues Perazzo"]
+
+- name: "Team 2"
+  repo: "https://github.com/neuralearthfields/neuralearthfields-team2"
+  slides: "/assets/presentations/team2.pdf"
+  members: ["Andrea Federici", "Ananda Krishnan"]
+
+- name: "Team 3"
+  repo: "https://github.com/neuralearthfields/neuralearthfields-team3"
+  slides: "/assets/presentations/team3.pdf"
+  members: ["Dheeraj Parkash", "Ana Gabriela Mantilla Dulcey"]
+
+- name: "Team 4"
+  repo: "https://github.com/neuralearthfields/neuralearthfields-team4"
+  slides: "/assets/presentations/team4.pdf"
+  members: ["Sacha Lewin", "Titus Top"]
+
+- name: "Team 5"
+  repo: "https://github.com/neuralearthfields/neuralearthfields-team5"
+  slides: "/assets/presentations/team5.pdf"
+  members: ["Abhishek Singh", "Jonathan Hecht"]
+
+- name: "Team 6"
+  repo: "https://github.com/neuralearthfields/neuralearthfields-team6"
+  slides: "/assets/presentations/team6.pdf"
+  members: ["Moa Sjöberg", "Frederick Schindlegger"]
+
+- name: "Mentors"
+  members: ["Alistair Francis", "Konstantin Klemmer", "Kyle Gao", "Arjun Rao"]
