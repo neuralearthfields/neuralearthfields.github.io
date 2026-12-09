@@ -153,7 +153,7 @@ title:
     </div>
   </div>
 </section>
-<script src="{{ '/assets/js/vendor/vue-3.5.13.global.prod.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/lib/vue-3.5.13.global.prod.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/leaderboard-race.js' | relative_url }}" defer></script>
 
 <section class="content-section" id="participants" aria-labelledby="participants-title">

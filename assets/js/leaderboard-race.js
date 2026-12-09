@@ -1,7 +1,7 @@
 // Neural Earth Fields leaderboard over time – replay of the night of submissions.
 // Port of talks/20261207_NEF_Hackathon/components/LeaderboardRace.vue (meo-lab/talks) for this Jekyll site:
 // same scales and logic, page layout and dark theme instead of the slide layout.
-// Needs the Vue 3 global build (assets/js/vendor) and assets/data/leaderboard.json
+// Needs the Vue 3 global build (assets/js/lib) and assets/data/leaderboard.json
 // (public leaderboard of huggingface.co/spaces/taylor-geospatial/neural-earth-fields-competition).
 (function () {
   const root = document.getElementById('leaderboard-race')
