@@ -151,6 +151,39 @@ title:
       <div id="leaderboard-race" data-src="{{ '/assets/data/leaderboard.json' | relative_url }}">Loading the leaderboard…</div>
       <p class="outcomes-caption">Press play or drag the slider to replay the night: every submission appears at the time it was made (Bonn time), large dots mark each team's best so far, and the leader is outlined. Data: public leaderboard of the <a href="https://huggingface.co/spaces/taylor-geospatial/neural-earth-fields-competition" target="_blank" rel="noopener noreferrer">competition on Hugging Face ↗</a>.</p>
     </div>
+
+    <div class="outcomes-winners" aria-labelledby="winners-title">
+      <p class="eyebrow">Awards</p>
+      <h3 id="winners-title">The winners</h3>
+      <p class="outcomes-winners__intro">After the final presentations on 8 December, the mentors handed out certificates and globe trophies. One team took both leaderboard awards. The jury gave a third award for the most creative approach.</p>
+
+      <div class="winner-grid">
+        <figure class="winner">
+          <img src="{{ '/assets/images/hackathon/award-team2.webp' | relative_url }}" alt="Andrea Federici and Ananda Krishnan hold their trophies and Most Efficient Overfitter certificates, flanked by the mentors" loading="lazy" width="1600" height="1067">
+          <figcaption>
+            <p class="winner__awards"><span>Most Efficient Overfitter</span><span>Overparameterized Interpolator</span></p>
+            <p class="winner__team">Team 2 · Andrea Federici &amp; Ananda Krishnan</p>
+            <p>One network design for both awards: a multi-resolution hash grid feeding a small network. The overfitter reproduced every 5 km label without a single error in just <strong>1.52 MB</strong>. For the interpolator, six regional models were taught by a classifier trained on AlphaEarth satellite embeddings, reaching <strong>85.7 %</strong> accuracy on unseen 1 km points.</p>
+            <p class="winner__links"><a href="{{ '/assets/presentations/team2.pdf' | relative_url }}" target="_blank" rel="noopener">Slides</a> · <a href="https://github.com/neuralearthfields/neuralearthfields-team2" target="_blank" rel="noopener noreferrer">Code ↗</a></p>
+          </figcaption>
+        </figure>
+
+        <figure class="winner">
+          <img src="{{ '/assets/images/hackathon/award-team6.webp' | relative_url }}" alt="Frederick Schindlegger and Moa Sjöberg hold their trophies and Most Creative Approach certificates, flanked by the mentors" loading="lazy" width="1600" height="1065">
+          <figcaption>
+            <p class="winner__awards"><span>Most Creative Approach</span></p>
+            <p class="winner__team">Team 6 · Moa Sjöberg &amp; Frederick Schindlegger</p>
+            <p>“How far can we get without auxiliary data or lookup tables?” The team squeezed the signal out of coordinates alone. They tried Fourier series and spherical harmonics with SIREN, used soft labels and a boundary-focused training objective, combined a mixture of regional experts and sparsified the model toward the efficiency frontier.</p>
+            <p class="winner__links"><a href="{{ '/assets/presentations/team6.pdf' | relative_url }}" target="_blank" rel="noopener">Slides</a> · <a href="https://github.com/neuralearthfields/neuralearthfields-team6" target="_blank" rel="noopener noreferrer">Code ↗</a></p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <figure class="outcomes-group outcomes-group--certificates">
+        <img src="{{ '/assets/images/hackathon/certificates.webp' | relative_url }}" alt="All participants and mentors in the lecture hall, many holding their participation certificates" loading="lazy" width="2000" height="1333">
+        <figcaption>Every participant left with a certificate. Thank you all for 24 intense hours!</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 <script src="{{ '/assets/js/lib/vue-3.5.13.global.prod.js' | relative_url }}" defer></script>

@@ -1217,6 +1217,82 @@ p { margin: 0; }
   color: var(--text);
 }
 
+/* award winners */
+.outcomes-winners {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.outcomes-winners h3 {
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  margin: 0.5rem 0 0;
+}
+
+.outcomes-winners__intro {
+  max-width: 46rem;
+  margin: 0.75rem 0 1.5rem;
+  color: var(--text-muted);
+}
+
+.winner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.winner {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.winner img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.winner figcaption {
+  padding: 1rem 1.25rem 1.25rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.winner figcaption p { margin: 0 0 0.6rem; }
+.winner figcaption p:last-child { margin-bottom: 0; }
+.winner figcaption strong { color: var(--text); }
+
+.winner__awards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.winner__awards span {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(74, 184, 248, 0.15);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.winner__team {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.winner__links a { font-weight: 600; }
+
+.outcomes-group--certificates img {
+  aspect-ratio: 16 / 9;
+  object-position: center 55%;
+}
+
 /* leaderboard replay (assets/js/leaderboard-race.js) */
 .lbr { position: relative; display: flex; flex-direction: column; gap: 0.5rem; }
 .lbr-plots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
@@ -1267,6 +1343,7 @@ p { margin: 0; }
   .outcomes-photos li:first-child { grid-row: auto; grid-column: span 2; }
   .outcomes-photos img { aspect-ratio: 4 / 3; }
   .outcomes-awards { grid-template-columns: minmax(0, 1fr); }
+  .winner-grid { grid-template-columns: minmax(0, 1fr); }
   .lbr-plots { grid-template-columns: minmax(0, 1fr); }
   .lbr-legend-note { margin-left: 0; }
   .lbr-clock { width: 6.5rem; }
